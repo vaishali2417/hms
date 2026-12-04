@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RestaurantOS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><span>R</span><strong>RestaurantOS</strong></div>
+    <nav id="nav">
+      <button class="active" data-view="dashboard">Dashboard</button>
+      <button data-view="qr">QR Ordering</button>
+      <button data-view="kitchen">Kitchen Display</button>
+      <button data-view="waiter">Waiter App</button>
+      <button data-view="pos">POS & Billing</button>
+      <button data-view="inventory">Inventory</button>
+      <button data-view="tables">Tables & Reservations</button>
+      <button data-view="employees">Staff & Employees</button>
+      <button data-view="expenses">Expenses & Profit</button>
+      <button data-view="crm">Customers & Feedback</button>
+      <button data-view="games">Games & Engagement</button>
+      <button data-view="admin">Super Admin</button>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div><small>Spice Garden · Central Branch</small><h1 id="title">Owner Dashboard</h1></div>
+      <div class="header-actions">
+        <label class="role-switch">Role
+          <select id="roleSelect">
+            <option>Restaurant Owner</option>
+            <option>Super Admin</option>
+            <option>Restaurant Manager</option>
+            <option>Cashier</option>
+            <option>Kitchen Staff</option>
+            <option>Waiter</option>
+            <option>Inventory Manager</option>
+            <option>Customer</option>
+          </select>
+        </label>
+        <b class="live">Live</b>
+      </div>
+    </header>
+    <div id="content"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
