@@ -7,6 +7,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <section class="role-screen" id="roleScreen" aria-labelledby="roleHeading">
+    <div class="role-panel">
+      <div class="brand role-brand"><span>R</span><strong>RestaurantOS</strong></div>
+      <p class="role-eyebrow">DEMO ACCESS</p>
+      <h1 id="roleHeading" tabindex="-1">Choose your role</h1>
+      <p class="role-intro">Select a role to explore its workspace. No login is required for this demo.</p>
+      <div class="role-options" id="roleOptions">
+        <button type="button" data-role="Restaurant Owner"><strong>Restaurant Owner</strong><span>Overview and restaurant operations</span></button>
+        <button type="button" data-role="Super Admin"><strong>Super Admin</strong><span>Manage restaurants and staff</span></button>
+        <button type="button" data-role="Restaurant Manager"><strong>Restaurant Manager</strong><span>Manage daily operations</span></button>
+        <button type="button" data-role="Cashier"><strong>Cashier</strong><span>Billing and payments</span></button>
+        <button type="button" data-role="Kitchen Staff"><strong>Kitchen Staff</strong><span>View and prepare orders</span></button>
+        <button type="button" data-role="Waiter"><strong>Waiter</strong><span>Serve tables and guests</span></button>
+        <button type="button" data-role="Inventory Manager"><strong>Inventory Manager</strong><span>Monitor inventory and expenses</span></button>
+        <button type="button" data-role="Customer"><strong>Customer</strong><span>Order and explore the menu</span></button>
+      </div>
+    </div>
+  </section>
+  <div id="app" hidden>
   <aside id="sidebar">
     <div class="brand"><span>R</span><strong>RestaurantOS</strong></div>
     <nav id="nav">
@@ -30,25 +49,16 @@
   <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="Close navigation"></button>
   <main>
     <header>
-      <div><small>Spice Garden · Central Branch</small><h1 id="title">Owner Dashboard</h1></div>
+      <div><small>Spice Garden · Central Branch</small><h1 id="title" tabindex="-1">Owner Dashboard</h1></div>
       <div class="header-actions">
-        <label class="role-switch">Role
-          <select id="roleSelect">
-            <option>Restaurant Owner</option>
-            <option>Super Admin</option>
-            <option>Restaurant Manager</option>
-            <option>Cashier</option>
-            <option>Kitchen Staff</option>
-            <option>Waiter</option>
-            <option>Inventory Manager</option>
-            <option>Customer</option>
-          </select>
-        </label>
+        <span class="current-role" id="currentRole"></span>
+        <button class="button outline" id="changeRole" type="button">Change role</button>
         <b class="live">Live</b>
       </div>
     </header>
     <div id="content"></div>
   </main>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>

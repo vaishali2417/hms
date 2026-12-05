@@ -21,7 +21,7 @@ const defaultViews={
   "Inventory Manager":"inventory",
   "Customer":"qr"
 };
-let currentRole=localStorage.getItem("restaurantos-role") || "Restaurant Owner";
+let currentRole=null;
 const tableSession={
   restaurantId:new URLSearchParams(location.search).get("restaurant") || "REST-SPICE-GARDEN",
   branchId:new URLSearchParams(location.search).get("branch") || "BR-CENTRAL",
@@ -357,12 +357,26 @@ document.getElementById("nav").addEventListener("click",e=>{
     if(window.matchMedia("(max-width:900px)").matches) setSidebar(false);
   }
 });
-const roleSelect=document.getElementById("roleSelect");
-roleSelect.value=currentRole;
-roleSelect.addEventListener("change",()=>{
-  currentRole=roleSelect.value;
-  localStorage.setItem("restaurantos-role",currentRole);
+const roleScreen=document.getElementById("roleScreen");
+const app=document.getElementById("app");
+document.getElementById("roleOptions").addEventListener("click",e=>{
+  const button=e.target.closest("button[data-role]");
+  if(!button || !Object.prototype.hasOwnProperty.call(rolePermissions,button.dataset.role)) return;
+  currentRole=button.dataset.role;
+  document.getElementById("currentRole").textContent=currentRole;
   render(defaultViews[currentRole]);
+  roleScreen.hidden=true;
+  app.hidden=false;
+  window.scrollTo(0,0);
+  title.focus();
+});
+document.getElementById("changeRole").addEventListener("click",()=>{
+  setSidebar(false);
+  currentRole=null;
+  app.hidden=true;
+  roleScreen.hidden=false;
+  window.scrollTo(0,0);
+  document.getElementById("roleHeading").focus();
 });
 setInterval(()=>{
   if(kdsOrders.some(order=>!["SERVED","CANCELLED"].includes(order.status))){
@@ -372,4 +386,3 @@ setInterval(()=>{
     if(document.getElementById("kdsBoard")) renderKds();
   }
 },60000);
-render(defaultViews[currentRole]);
